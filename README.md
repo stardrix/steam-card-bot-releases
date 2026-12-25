@@ -38,6 +38,10 @@ To get the most out of your bot and build trust with your users, take advantage 
 
 **Web Chat (new in 3.0.3)** - traders can talk to your bot on its page on SteamTradeBots.com, with no friend request. See [Web Chat](#web-chat).
 
+**Aliases (new in 3.0.4)** - pick your own words for BUY and SELL in Steam chat, for example GET and GIVE. See [Aliases](#aliases).
+
+**SteamSets listing (new in 3.0.4)** - list your bot on SteamSets as well, with an on/off switch for every listing service. See [Listings](#listings).
+
 **Chat Bridge (new in 3.0.0)** - let traders use your bots from Discord or Telegram, with one Discord bot for all of them, a channel per bot, and a per-bot switch to stop chatting on Steam.
 
 - **Multi-bot support**:
@@ -86,7 +90,7 @@ preview exactly what the bot will send for any currency and quantity before goin
 change buy/sell rates and they apply to the running bot instantly, no restart needed
 
 - **Listing integrations**:
-automatic sync to SteamTradeBots.com, Steam.supply, and Steambot.info whenever rates change
+automatic sync to SteamTradeBots.com, Steam.supply, Steambot.info and SteamSets whenever rates change
 
 - **Supply Feed**:
 place your rates on the market ladder (undercut, low, mid, high, overcut) and let the bot keep them there automatically, inside a safety net of hard limits, a step limiter, feed sanity checks and a spread guard; per-currency follow, own bots never undercut each other
@@ -215,13 +219,18 @@ A built-in calculator at the bottom of the Rates tab lets you preview trade outc
 
 ## Listings
 
-Connect API keys for up to three listing services. Rates and stock sync automatically whenever you save changes.
+Connect API keys for up to four listing services. Rates and stock sync automatically whenever you save changes.
 
 | Service | What it does |
 |---|---|
 | SteamTradeBots.com | **(Recommended)** The #1 verified **Steam bot listing**. Posts bot status, all buy/sell rates, total card set stock, key/gem counts, and a full per-game set breakdown. Integrates with the STB Chrome Extension for verified profile banners. |
 | Steam.supply | Posts buy/sell rates for TF2 and ToD keys and gems, current key/gem stock, and per-game set counts |
 | Steambot.info | Posts buy/sell rates for TF2 and ToD keys and gems, and a full per-game set breakdown so buyers can see exactly which games you stock |
+| SteamSets | Posts buy/sell rates for TF2 and ToD keys and gems, key/gem stock, per-game set counts whether the bot is online, who it accepts (VAC banned users, trade banned users, donations), the items that count as payment, its language (English) and its commands. Sign in on [steamsets.com](https://steamsets.com), list the bot under **Your bots**, and paste the bot key (`ssbot_...`, shown once) into the app. SteamSets charges its own monthly fee for each listed bot. |
+
+Each of Steam.supply, Steambot.info and SteamSets has its own **on/off switch** on the Listings page. Switching a service off stops the updates at once and keeps its key saved, so you can switch it on again at any time. Without a click, a service with a key stays on.
+
+SteamSets only gets what your bot has on. A currency with no rate is left out, and so is a currency you switched off on the **Commands** tab, together with its payment items and commands. The accept rules (VAC banned users, trade banned users) follow your **Maintenance** reject switches and only count when a Steam Web API key is set, because that is when the bot really checks.
 
 ![Listings](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Listings.png)
 
@@ -374,18 +383,18 @@ unproven account.
 The two spellings are the same command. With the Chat Bridge running the bot rewrites its own
 replies as well, so a usage hint that reads `!BUYTF 5` on Steam reads `/buy tf2 5` on Discord. A trader is never shown a command they cannot type.
 
-
 **On Telegram with more than one bot, name the one you want:** `/rates bot:Low`, `/check bot:Low`.
 Discord does not need this, because the channel already says which bot you are talking to. Telegram
 has no channels, so the name goes on the command. It can sit anywhere in the line and is never
 treated as an argument. A bot called "Gem Trader" also answers to `bot:gem-trader`. With only one
 bot running you can leave it off entirely.
-**Discord and Telegram only.** These are about the bridge itself, so they have no Steam chat
 
 `/botlist` on Telegram shows every bot, whether it is online, and exactly what to type for each.
 It is a Telegram command only: on Discord the channel already tells you which bot you are talking
 to, so there is nothing to list.
-spelling. A trader runs them in the bot's channel or in a direct message.
+
+**Discord and Telegram only.** These commands are about linking your account, so they have no Steam
+chat spelling. A trader runs them in the bot's channel or in a direct message.
 
 | Command | What it does |
 |---|---|
@@ -407,6 +416,17 @@ When the bot selects which sets to send, it checks the user's Steam badge histor
 
 If a user has badge level 3 for a game, the bot sends at most 2 more sets from that game. Games where the user is already at max level are excluded entirely. This requires a valid Steam Web API Key in the Bot Account settings.
 
+
+## Aliases
+
+Use your own words for **BUY** and **SELL** in Steam chat. Open the **Aliases** page, type a word for each (for example **GET** for BUY and **GIVE** for SELL) and press **Save**. The page shows every command the words create.
+
+- A trader types `!GETTF 5` and the bot runs `!BUYTF 5`. The usual commands keep working too.
+- Everything the bot types on Steam uses your words: `!HELP`, hints and replies say `!GETTF` and "Get" where they said `!BUYTF` and "Buy".
+- Pick words with the same direction: BUY is whoever gets something, SELL is whoever hands something over. The bot uses the word in sentences too.
+- A word is 2 to 10 letters, cannot contain BUY or SELL, and cannot be a command that already exists. Leave a field empty to keep the normal word.
+- It changes Steam chat only. Discord, Telegram and Web Chat keep their own commands, and your friend-list status text is not changed. It applies at once, no restart.
+- The command list your bot sends to SteamSets shows your words too, never buy or sell.
 
 ## Web Chat
 
@@ -574,7 +594,7 @@ Nothing, until you switch a bot's Steam chat off. Then, with a bridge running, S
 | New friend | Full welcome message | Short greeting pointing at Discord or Telegram |
 | `!HELP` | The full command list | One line pointing at Discord or Telegram |
 | An unknown `!command` | "Unknown command" reply | Silence |
-| Someone spamming | Three warnings, then unfriended | Silently timed out, then unfriended |
+| Someone spamming (with Spam protection on) | Three warnings, then unfriended | Silently timed out, then unfriended |
 | Trading commands | All work | Handled on Discord or Telegram instead |
 
 **Each bot has its own switch**, under **Commands > Steam Chat > Answer traders on Steam chat**. It is **on** by default. Switch it **off** to keep your Steam account safer: the bot stops chatting with traders on Steam, so there is less risk of it being reported or flagged. Traders talk to it on your bot page on SteamTradeBots.com (Web Chat, needs your SteamTradeBots API key), on Discord or on Telegram. With no bridge running, a switched off bot says nothing on Steam at all.
