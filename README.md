@@ -134,7 +134,7 @@ Users **cannot** push trade offers directly to the bot. All trades originate fro
 
 Live overview of the active bot: status dot, card set stock, TF2 key and gem count, trades completed, uptime, last inventory sync, and active rates. Updates every 20 seconds while the bot is running.
 
-![Dashboard](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Dashboard.png?v=1798215798)
+![Dashboard](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Dashboard.png?v=1798375619)
 
 ---
 
@@ -149,7 +149,7 @@ A live grid of all your configured bots. Each card shows:
 
 Errors are highlighted in red for 12 seconds so you can see at a glance which bot failed and why (missing credentials, wrong password, etc.) before the status resets to Offline.
 
-![Bot Overview](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Bot%20Overview.png?v=1798215798)
+![Bot Overview](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Bot%20Overview.png?v=1798375619)
 
 ---
 
@@ -169,7 +169,7 @@ Configure per-bot Steam credentials and access settings:
 
 All secret fields are hidden behind a reveal toggle. Each bot stores its own copy of these settings independently.
 
-![Bot Account](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Bot%20Account.png?v=1798215798)
+![Bot Account](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Bot%20Account.png?v=1798375619)
 
 ---
 
@@ -177,9 +177,7 @@ All secret fields are hidden behind a reveal toggle. Each bot stores its own cop
 
 Fine-tune how the bot behaves: card mode (normal, foil, or event cards), persona name, custom friend-list status text (live `{placeholder}` template for stock and rates), trade size limits, donation acceptance, inventory fetch method, advanced timing, blocked games, and per-game stock limits.
 
-![Bot Settings](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Bot%20Settings%20First%20haf.png)
-
-![Bot Settings (continued)](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Bot%20Settings%20sec%20haf.png?v=1787848960)
+![Bot Settings](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Bot%20Settings%20sec%20haf.png?v=1798375619)
 
 ---
 
@@ -189,7 +187,7 @@ Enable or disable individual currencies and chat commands without restarting the
 
 The **Steam Chat** switch on the same tab decides whether the bot answers traders on Steam at all. It is **on** by default. See [What changes on Steam](#what-changes-on-steam).
 
-![Commands](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Commands.png?v=1798215798)
+![Commands](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Commands.png?v=1798375619)
 
 ---
 
@@ -213,7 +211,7 @@ A built-in calculator at the bottom of the Rates tab lets you preview trade outc
 3. Enter a quantity
 4. Click **Simulate** - see exactly how many sets or keys the bot would send, with a warning if current stock is too low
 
-![Rates](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Rates.png?v=1798215798)
+![Rates](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Rates.png?v=1798375619)
 
 ---
 
@@ -232,7 +230,7 @@ Each of Steam.supply, Steambot.info and SteamSets has its own **on/off switch** 
 
 SteamSets only gets what your bot has on. A currency with no rate is left out, and so is a currency you switched off on the **Commands** tab, together with its payment items and commands. The accept rules (VAC banned users, trade banned users) follow your **Maintenance** reject switches and only count when a Steam Web API key is set, because that is when the bot really checks.
 
-![Listings](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Listings.png?v=1798215798)
+![Listings](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Listings.png?v=1798375619)
 
 ---
 
@@ -300,7 +298,7 @@ A side you never touched keeps its default, so an owner who never opens the page
 
 **Fetch Now is a true preview.** It shows each suggestion with its verdict (applied, capped at your limit, or held), plus what the next automatic run would change. If the feed cannot be fetched, the message tells you what happened and what to do; a rejected key means your Supplier subscription on steamtradebots.com needs checking.
 
-![Supply Feed](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Supply%20Feed.png?v=1798215798)
+![Supply Feed](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Supply%20Feed.png?v=1798375619)
 
 ---
 
@@ -316,7 +314,7 @@ The Card Sets field includes an optional **Game** search input. Type a game name
 
 Leave the field empty to withdraw sets from across all games (default behaviour).
 
-![Withdraw](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Withdraw.png?v=1798215798)
+![Withdraw](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Withdraw.png?v=1798375619)
 
 ---
 
@@ -324,7 +322,7 @@ Leave the field empty to withdraw sets from across all games (default behaviour)
 
 Displays the bot's trade URL so you can send items to it directly from another Steam account. The bot auto-accepts any trade where the sender gives items and takes nothing back (donations must be enabled in settings).
 
-![Deposit](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Deposit.png)
+![Deposit](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Deposit.png?v=1798375619)
 
 ---
 
@@ -339,7 +337,7 @@ Persistent trade log - survives bot restarts. Filter by **Today**, **7 Days**, o
 
 Each bot has its own trade history. History from before multi-bot was added is attributed to the first bot.
 
-![Trade History](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Trade%20History.png?v=1798215798)
+![Trade History](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Trade%20History.png?v=1798375619)
 
 ---
 
@@ -421,7 +419,7 @@ If a user has badge level 3 for a game, the bot sends at most 2 more sets from t
 
 Use your own words for **BUY** and **SELL** in Steam chat. Open the **Aliases** page, type a word for each (for example **GET** for BUY and **GIVE** for SELL) and press **Save**. The page shows every command the words create.
 
-![Aliases](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Aliases.png?v=1798215798)
+![Aliases](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Aliases.png?v=1798375619)
 
 - A trader types `!GETTF 5` and the bot runs `!BUYTF 5`. The usual commands keep working too.
 - Everything the bot types on Steam uses your words: `!HELP`, hints and replies say `!GETTF` and "Get" where they said `!BUYTF` and "Buy".
@@ -460,7 +458,7 @@ The chat shows a button for each command this bot really offers: a currency with
 
 Let your traders use the bot from **Discord** or **Telegram** instead of Steam chat. Trading still happens through normal Steam trade offers, only the conversation moves.
 
-![Chat Bridge](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Chat%20Bridge.png?v=1798215798)
+![Chat Bridge](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Chat%20Bridge.png?v=1798375619)
 
 **Why you might want this.** Steam counts what your account *sends*. A bot that greets every new friend, answers every mistyped command and prints a long help list is producing a lot of outbound messages, and that is what gets an account flagged. The Chat Bridge gives traders a better place to talk, and lets you switch Steam chat off per bot.
 
@@ -692,7 +690,7 @@ If a trader reports a problem and that line is missing, Discord never reached th
 
 Live feed of all Steam chat messages and incoming support requests. Each entry shows the user's Steam ID, their message, and the bot's response.
 
-![Chat Monitor](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Chat%20Monitor.png?v=1798215798)
+![Chat Monitor](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Chat%20Monitor.png?v=1798375619)
 
 ---
 
@@ -709,7 +707,7 @@ Automated friend list management:
 | Ban detection | Skip or flag trading partners with VAC/game bans |
 | Spam protection | Rate-limit users who send excessive commands |
 
-![Maintenance](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Maintenance.png?v=1798215956)
+![Maintenance](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Maintenance.png?v=1798375619)
 
 ---
 
@@ -719,7 +717,7 @@ Raw bot log output with INFO, WARN, and ERROR entries. One-click clear. Each bot
 
 The **🛟 Support Report** button gathers everything support needs - app version, OS, bot state, and the recent log - into one report, copied to your clipboard and saved as a file. Passwords, secrets, and API keys are never included. If something goes wrong, send that one paste instead of screenshots.
 
-![Logs](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Logs.png?v=1798215798)
+![Logs](https://www.steamtradebots.com/assets/images/Bots/SteamCadBot/Logs.png?v=1798375619)
 
 ---
 
